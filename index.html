@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPIEST 20th Birthday 💖</title>
+<style>
+body, html {
+  margin:0; padding:0;
+  width:100%; height:100%;
+  overflow:hidden;
+  font-family:'Segoe UI',sans-serif;
+  background:#000;
+}
+
+/* ===== PAGE BASE ===== */
+.page {
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:5vw;
+  opacity:0;
+  transform:translateX(50px) scale(0.98);
+  filter:blur(10px);
+  transition:all 1s cubic-bezier(0.22,1,0.36,1);
+  pointer-events:none;
+}
+
+.page.show {
+  opacity:1;
+  transform:translateX(0) scale(1);
+  filter:blur(0);
+  pointer-events:auto;
+}
+
+h1,p { opacity:0; transform:translateY(30px); transition: all 1s ease; text-align:center; color:white; }
+.page.show h1{ opacity:1; transform:translateY(0); transition-delay:0.3s;}
+.page.show p{ opacity:1; transform:translateY(0); transition-delay:0.6s;}
+.image-container{ opacity:0; transform:translateY(30px); transition:all 1s ease;}
+.page.show .image-container{ opacity:1; transform:translateY(0); transition-delay:1s;}
+
+.image-container img{
+  width:90%; max-width:300px;
+  border-radius:20px;
+  transition: transform 2s ease;
+}
+.page.show .image-container img{
+  animation: slowZoom 10s ease forwards;
+}
+@keyframes slowZoom{ from{transform:scale(1);} to{transform:scale(1.08);} }
+
+/* ===== PARTICLES ===== */
+.emoji{ position:fixed; pointer-events:none; animation:float 8s linear infinite; opacity:0.4; }
+@keyframes float{ 0%{transform:translateY(100vh);} 100%{transform:translateY(-10vh);} }
+
+/* ===== BUTTONS ===== */
+.nav-buttons{
+  position:fixed; bottom:4vw; width:100%; display:flex; justify-content:center; gap:4vw; z-index:1000;
+}
+button{
+  padding:2vw 5vw; font-size:4vmin; border:none; border-radius:20px; background:#ff69b4; color:white; cursor:pointer;
+}
+.music-btn{
+  position:fixed; top:4vw; right:4vw; z-index:1000;
+}
+
+/* Finale glow */
+.finale{ font-size:9vmin; animation:glowPulse 2s infinite alternate; }
+@keyframes glowPulse{ from{text-shadow:0 0 10px #fff;} to{text-shadow:0 0 40px #ff69b4;} }
+
+/* ===== MOBILE RESPONSIVENESS ===== */
+@media screen and (max-width:768px){
+  h1{ font-size:8vw; }
+  p{ font-size:5vw; }
+  button{ font-size:4vw; padding:3vw 5vw; }
+  .image-container img{ max-width:80%; border-radius:15px; }
+  .finale{ font-size:12vw; }
+}
+@media screen and (max-width:480px){
+  h1{ font-size:10vw; }
+  p{ font-size:6vw; }
+  button{ font-size:5vw; padding:3vw 4vw; }
+  .image-container img{ max-width:90%; }
+  .finale{ font-size:15vw; }
+}
+</style>
+</head>
+<body>
+
+<!-- MUSIC BUTTON -->
+<button class="music-btn" onclick="toggleMusic()">🎶 Play Music</button>
+<audio id="bg-music" loop>
+  <source src="music/tujhmeinrab-violin.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ================== 6 INTERACTIVE PRE-SLIDES ================== -->
+<section class="page show" style="background:linear-gradient(to bottom,#FFD700,#FFEA70)">
+  <h1>HAPPIEST BIRTHDAY SWAPNALI!!!!! 💖</h1>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#FFD700,#FFEA70)">
+  <h1>HOW'S YOUR BIRTHDAY MOOD? 🎉</h1>
+  <button onclick="selectOption()">EXCIETED 😆</button>
+  <button onclick="selectOption()">JOYFUL 😍</button>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#FFD700,#FFEA70)">
+  <h1>HOW WAS YOUR DAY?</h1>
+  <button onclick="selectOption()">ANAZING</button>
+  <button onclick="selectOption()">FUN</button>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#FFD700,#FFEA70)">
+  <h1>ARE YOU ENJOYING YOUR CELEBRATIONS?</h1>
+  <button onclick="selectOption()">YES</button>
+  <button onclick="selectOption()">VERY MUCH</button>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#FFD700,#FFEA70)">
+  <h1>Birthday Compliment 💖</h1>
+  <button onclick="selectOption()">CONFIDENT 😎</button>
+  <button onclick="selectOption()">LOVED 💖</button>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#FFD700,#FFEA70)">
+  <h1>ARE YOU EXCIETED FOR YOUR GIFT?</h1>
+  <button onclick="selectOption()">EXCIETED</button>
+  <button onclick="selectOption()">VERY EXCIETED</button>
+</section>
+
+<!-- ================== ORIGINAL 20 SLIDES ================== -->
+
+<section class="page" style="background:linear-gradient(to bottom,#a0c4ff,#6a9cff)">
+  <h1>Page 1 — HAPPIEST BIRTHDAY SWAPNALI!!!!! 💖</h1>
+  <p>Since 2006, the world learned to smile. 💖</p>
+  <div class="image-container"><img src="images/photo1.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#a0c4ff,#6a9cff)">
+  <h1>Page 2 — The Beginning ✨</h1>
+  <p>The world didn’t know it yet — but it was about to receive one of the most beautiful souls.</p>
+  <div class="image-container"><img src="images/photo2.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#a0c4ff,#6a9cff)">
+  <h1>Page 3 — Her First Home 👨‍👩‍👧‍👦</h1>
+  <p>Before the world knew you, your family did. 💞</p>
+  <div class="image-container"><img src="images/photo3.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#a0c4ff,#6a9cff)">
+  <h1>Page 4 — Best Friends 👯‍♀️</h1>
+  <p>Some people find best friends later. You were born with yours. 💞</p>
+  <div class="image-container"><img src="images/photo4.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#a0c4ff,#6a9cff)">
+  <h1>Page 5 — Why You're Awesome 💌</h1>
+  <p>You make people feel safe just by being you. 💖</p>
+  <div class="image-container"><img src="images/photo5.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#a0c4ff,#6a9cff)">
+  <h1>Page 6 — Chill Vibes 🌸</h1>
+  <p>Your calm energy makes life feel easier. 🌸</p>
+  <div class="image-container"><img src="images/photo6.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#a0c4ff,#6a9cff)">
+  <h1>Page 7 — Your Spark 😂</h1>
+  <p>Life’s better just because you’re in it. 😂</p>
+  <div class="image-container"><img src="images/photo7.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#a0c4ff,#6a9cff)">
+  <h1>Page 8 — Quirky Wonder 🌟</h1>
+  <p>You bring magic into ordinary days. ✨</p>
+  <div class="image-container"><img src="images/photo8.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#a0c4ff,#6a9cff)">
+  <h1>Page 9 — Your Light 🌙</h1>
+  <p>Your light shines quietly and beautifully. 🌟</p>
+  <div class="image-container"><img src="images/photo9.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#a0c4ff,#6a9cff)">
+  <h1>Page 10 — Little You 🕰</h1>
+  <p>That little girl in this picture had no idea how amazing she would become. ✨</p>
+  <div class="image-container"><img src="images/photo10.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#fff0f5,#ff69b4)">
+  <h1>Page 11 — Our Bond 💞</h1>
+  <p>One friendship that feels like home. 💞</p>
+  <div class="image-container"><img src="images/photo11.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#fff0f5,#ff69b4)">
+  <h1>Page 12 — Our Story 🌷</h1>
+  <p>We met and clicked instantly. 💖</p>
+  <div class="image-container"><img src="images/photo12.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#fff0f5,#ff69b4)">
+  <h1>Page 13 — Memory #1 📸</h1>
+  <p>Some moments don’t feel special while they’re happening. 📸</p>
+  <div class="image-container"><img src="images/photo13.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#fff0f5,#ff69b4)">
+  <h1>Page 14 — Memory #2 📸</h1>
+  <p>Laughing until it hurt. 😂</p>
+  <div class="image-container"><img src="images/photo14.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#fff0f5,#ff69b4)">
+  <h1>Page 15 — 20 Things I Love About You ✨</h1>
+  <p>1. Your laugh<br>2. Your kindness<br>3. Your honesty<br>4. Your heart<br>5. Your warmth<br>6. Your courage<br>7. Your patience<br>8. Your creativity<br>9. Your loyalty<br>10. Your empathy<br>11. Your strength<br>12. Your smile<br>13. Your humour<br>14. Your jokes<br>15. Your voice<br>16. The way you make me feel seen<br>17. Your presence<br>18. Your love for life<br>19. Your soul<br>20. Being able to call you my best friend</p>
+  <div class="image-container"><img src="images/photo15.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#fff0f5,#ff69b4)">
+  <h1>Page 16 — Welcome to Your 20s 🌱</h1>
+  <p>Your era of growth. 🌟</p>
+  <div class="image-container"><img src="images/photo16.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#fff0f5,#ff69b4)">
+  <h1>Page 17 — A Letter To You 💌</h1>
+  <p id="typed-letter"></p>
+  <div class="image-container"><img src="images/photo17.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#fff0f5,#ff69b4)">
+  <h1>Page 18 — Thank You For Being You 🤍</h1>
+  <p>Thank you for having trust in me. 🤍</p>
+  <div class="image-container"><img src="images/photo18.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#fff0f5,#ff69b4)">
+  <h1 class="finale">Page 19 — Always 🌸</h1>
+  <p>Thank you for choosing me as your best friend. 💖</p>
+  <div class="image-container"><img src="images/photo19.jpg"></div>
+</section>
+
+<section class="page" style="background:linear-gradient(to bottom,#ffb6c1,#ff69b4)">
+  <h1 class="finale">Page 20 — Forever Together 💞</h1>
+  <p>Our story continues with endless love and laughter. 💖</p>
+  <div class="image-container"><img src="images/photo20.jpg"></div>
+</section>
+
+<!-- NAVIGATION BUTTONS -->
+<div class="nav-buttons">
+  <button onclick="prevPage()">⬅ Previous</button>
+  <button onclick="nextPage()">Next ➡</button>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+let currentPage = 0;
+const pages = document.querySelectorAll(".page");
+
+/* Show page with effect for ALL slides */
+function showPage(index){
+  pages.forEach(p=>p.classList.remove("show"));
+  if(pages[index]) pages[index].classList.add("show");
+
+  // Trigger random particle effect for every slide
+  triggerEffect();
+}
+
+/* Navigation */
+window.nextPage = function(){ if(currentPage<pages.length-1){ currentPage++; showPage(currentPage); } }
+window.prevPage = function(){ if(currentPage>0){ currentPage--; showPage(currentPage); } }
+
+/* Option button click (for pre-slides 2-6) */
+window.selectOption = function(){ nextPage(); }
+
+/* Initial page show */
+showPage(currentPage);
+
+/* ===== PARTICLE EFFECTS ===== */
+function triggerEffect(){
+  const effects = [createHearts, createSparkles, createStars, createConfetti];
+  const effect = effects[Math.floor(Math.random()*effects.length)];
+  effect(15);
+}
+
+function createHearts(n){
+  for(let i=0;i<n;i++){
+    const e=document.createElement("div");
+    e.className="emoji"; e.innerText="💖";
+    e.style.left=Math.random()*100+"vw"; e.style.fontSize=(Math.random()*4+4)+"vmin";
+    document.body.appendChild(e); setTimeout(()=>e.remove(),6000);
+  }
+}
+function createSparkles(n){
+  for(let i=0;i<n;i++){
+    const e=document.createElement("div");
+    e.className="emoji"; e.innerText="✨";
+    e.style.left=Math.random()*100+"vw"; e.style.fontSize=(Math.random()*3+3)+"vmin";
+    document.body.appendChild(e); setTimeout(()=>e.remove(),5000);
+  }
+}
+function createStars(n){
+  for(let i=0;i<n;i++){
+    const e=document.createElement("div");
+    e.className="emoji"; e.innerText="🌟";
+    e.style.left=Math.random()*100+"vw"; e.style.fontSize=(Math.random()*3+3)+"vmin";
+    document.body.appendChild(e); setTimeout(()=>e.remove(),5000);
+  }
+}
+function createConfetti(n){
+  const icons = ["💖","✨","🌸","🤍","💞"];
+  for(let i=0;i<n;i++){
+    const e=document.createElement("div");
+    e.className="emoji"; e.innerText=icons[Math.floor(Math.random()*icons.length)];
+    e.style.left=Math.random()*100+"vw"; e.style.fontSize=(Math.random()*4+3)+"vmin";
+    document.body.appendChild(e); setTimeout(()=>e.remove(),6000);
+  }
+}
+
+/* ===== MUSIC CONTROL ===== */
+const music=document.getElementById("bg-music");
+window.toggleMusic=function(){
+  if(music.paused){ music.volume=0.3; music.play(); document.querySelector(".music-btn").innerText="⏸ Pause Music"; }
+  else { music.pause(); document.querySelector(".music-btn").innerText="🎶 Play Music"; }
+}
+
+/* ===== PARALLAX FOR ALL SLIDES ===== */
+document.addEventListener("mousemove",e=>{
+  const active=document.querySelector(".page.show");
+  if(!active) return;
+  const x=(window.innerWidth/2 - e.clientX)/70;
+  const y=(window.innerHeight/2 - e.clientY)/70;
+  active.style.transform=`translateX(0) perspective(1200px) rotateY(${x}deg) rotateX(${y}deg)`;
+});
+
+});
+</script>
+</body>
+</html>
